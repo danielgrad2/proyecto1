@@ -1,0 +1,29 @@
+# Despliegue en Netlify (y compatible con Cloudflare Pages usando
+# "web" como directorio de salida y sin comando de build).
+
+[build]
+  publish = "web"
+  command = ""
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Las fotos llevan un nombre estable por álbum: se pueden cachear de forma
+# agresiva. El catálogo, en cambio, cambia en cada scraping.
+[[headers]]
+  for = "/assets/photos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=300, must-revalidate"

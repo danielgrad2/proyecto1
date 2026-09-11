@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sole Archive · Catálogo expositivo de zapatillas</title>
+  <meta name="description" content="Catálogo visual expositivo de zapatillas: marcas, modelos, colorways y tallas. Galería de consulta, no es una tienda online.">
+  <meta name="theme-color" content="#08080b">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:title" content="Sole Archive · Catálogo expositivo de zapatillas">
+  <meta property="og:description" content="Explora modelos, colorways y tallas en una galería oscura y minimalista.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f45b26'/%3E%3Cpath d='M5 21q3-6 8-7 3-1 5 1l4 3q2 2 5 2v3H5z' fill='%23101016'/%3E%3C/svg%3E">
+</head>
+<body>
+<a class="skip-link" href="#results">Saltar al catálogo</a>
+
+<header class="topbar" id="topbar">
+  <div class="topbar__inner">
+    <a class="brandmark" href="./" aria-label="Sole Archive, inicio">
+      <span class="brandmark__dot" aria-hidden="true"></span>
+      <span class="brandmark__text">Sole<em>Archive</em></span>
+    </a>
+
+    <div class="search" role="search">
+      <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"></circle><path d="M16.5 16.5 21 21"></path>
+      </svg>
+      <input id="search" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Buscar modelo, marca o referencia…"
+             aria-label="Buscar en el catálogo">
+      <button class="search__clear" id="searchClear" type="button" hidden aria-label="Borrar búsqueda">&times;</button>
+    </div>
+
+    <div class="viewswitch" role="group" aria-label="Modo de visualización">
+      <button type="button" class="viewswitch__btn is-active" data-view="models" aria-pressed="true">Modelos</button>
+      <button type="button" class="viewswitch__btn" data-view="colorways" aria-pressed="false">Colorways</button>
+    </div>
+  </div>
+
+  <nav class="brandtabs" id="brandTabs" aria-label="Filtrar por marca"></nav>
+</header>
+
+<main>
+  <section class="hero" id="hero">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <p class="hero__eyebrow" id="heroEyebrow">Catálogo expositivo</p>
+      <h1 class="hero__title" id="heroTitle">El archivo visual de<br><span id="heroAccent">zapatillas</span></h1>
+      <p class="hero__lead" id="heroLead">
+        Galería de consulta organizada por marca, modelo y colorway, con las tallas
+        detectadas de cada referencia. Sin carrito, sin precios: solo exposición.
+      </p>
+      <dl class="hero__stats" id="heroStats"></dl>
+    </div>
+  </section>
+
+  <section class="filters" aria-label="Filtros">
+    <div class="filters__row">
+      <div class="filters__group filters__group--sizes">
+        <div class="filters__label">
+          <span>Talla</span>
+          <div class="segmented" role="group" aria-label="Tipo de coincidencia de tallas">
+            <button type="button" class="segmented__btn is-active" data-size-match="any" aria-pressed="true">Cualquiera</button>
+            <button type="button" class="segmented__btn" data-size-match="all" aria-pressed="false">Todas</button>
+          </div>
+        </div>
+        <div class="sizechips" id="sizeFilters"></div>
+      </div>
+
+      <div class="filters__group filters__group--sort">
+        <label class="filters__label" for="sortSelect"><span>Ordenar</span></label>
+        <select id="sortSelect" class="select">
+          <option value="default">Marca y modelo</option>
+          <option value="model">Modelo A-Z</option>
+          <option value="colorways">Más colorways</option>
+          <option value="sizes">Más tallas</option>
+          <option value="images">Más fotos</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="filters__status">
+      <p id="resultCount" class="filters__count" aria-live="polite">Cargando catálogo…</p>
+      <button type="button" class="linkbtn" id="clearFilters" hidden>Limpiar filtros</button>
+    </div>
+  </section>
+
+  <section id="results" class="results" aria-label="Resultados del catálogo" aria-busy="true"></section>
+
+  <div class="state" id="emptyState" hidden>
+    <p class="state__title">Sin resultados</p>
+    <p class="state__text">Prueba con otro término, otra marca u otra talla.</p>
+    <button type="button" class="btn" data-action="reset">Reiniciar filtros</button>
+  </div>
+
+  <div class="state" id="errorState" hidden>
+    <p class="state__title">No se pudo cargar el catálogo</p>
+    <p class="state__text" id="errorText"></p>
+    <p class="state__hint">
+      Genera los datos con <code>python3 scraper/yupoo_scraper.py</code> o el dataset de
+      demostración con <code>python3 scraper/make_sample_data.py</code>, y sirve la carpeta
+      <code>web/</code> por HTTP (<code>python3 -m http.server</code>).
+    </p>
+  </div>
+
+  <div class="sentinel" id="sentinel" aria-hidden="true"></div>
+  <p class="loadmore" id="loadMoreHint" hidden>Cargando más…</p>
+</main>
+
+<footer class="footer">
+  <p class="footer__note">
+    <strong>Sole Archive</strong> es un catálogo expositivo. No se venden productos, no hay
+    carrito ni pasarela de pago: las fichas son fotografías de referencia con las tallas
+    detectadas en cada álbum de origen.
+  </p>
+  <p class="footer__meta" id="footerMeta"></p>
+</footer>
+
+<!-- Visor ampliado -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal__close" type="button" data-close aria-label="Cerrar visor">&times;</button>
+    <button class="modal__nav modal__nav--prev" type="button" id="modalPrev" aria-label="Colorway anterior">&#8249;</button>
+    <button class="modal__nav modal__nav--next" type="button" id="modalNext" aria-label="Colorway siguiente">&#8250;</button>
+
+    <figure class="modal__stage">
+      <img id="modalImage" alt="" decoding="async">
+      <figcaption class="modal__counter" id="modalCounter"></figcaption>
+    </figure>
+
+    <aside class="modal__panel">
+      <span class="badge" id="modalBrand"></span>
+      <h2 class="modal__title" id="modalTitle"></h2>
+      <p class="modal__colorway" id="modalColorway"></p>
+
+      <div class="modal__block">
+        <h3 class="modal__subtitle">Tallas disponibles <span id="modalSizeCount" class="modal__subtitle-count"></span></h3>
+        <div class="sizechips sizechips--static" id="modalSizes"></div>
+      </div>
+
+      <div class="modal__block">
+        <h3 class="modal__subtitle">Fotografías</h3>
+        <div class="thumbs" id="modalThumbs"></div>
+      </div>
+
+      <dl class="modal__meta" id="modalMeta"></dl>
+      <a class="btn btn--ghost" id="modalLink" href="#" target="_blank" rel="noopener noreferrer">Ver álbum de origen</a>
+    </aside>
+  </div>
+</div>
+
+<script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# Caché y registro de incidencias del scraper
+.scraper-cache/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Herramientas de despliegue
+.firebase/
+.netlify/
+node_modules/
+
+# Sistema
+.DS_Store
+Thumbs.db

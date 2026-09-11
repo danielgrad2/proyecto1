@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" width="900" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#17171e"/>
+      <stop offset="58%" stop-color="#0c0c11"/>
+      <stop offset="100%" stop-color="#E5373F1f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="55%" r="55%">
+      <stop offset="0%" stop-color="#E5373F" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#E5373F" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="900" fill="url(#bg)"/>
+  <circle cx="450" cy="500" r="300" fill="url(#glow)"/>
+
+  <g fill="none" stroke="#E5373F" stroke-opacity="0.6" stroke-width="8"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path d="M150 646 v-38 q0-30 30-40 l148-50 q26-9 44-28 l72-78 q16-17 39-13
+             l33 6 q20 4 22 25 l5 48 q3 23 24 35 l150 86 q43 25 49 66 q3 18-16 18
+             H168 q-18 0-18-17 z"/>
+    <path d="M214 566 q10-42 52-62" stroke-width="6" stroke-opacity="0.45"/>
+    <path d="M470 452 l92 70" stroke-width="6" stroke-opacity="0.45"/>
+    <path d="M168 646 h614" stroke-width="5" stroke-opacity="0.35"/>
+  </g>
+
+  <text x="62" y="206" font-family="'Space Grotesk','Inter',system-ui,sans-serif" font-size="28"
+        font-weight="700" fill="#E5373F" letter-spacing="5">JORDAN</text>
+  <text x="62" y="262" font-family="'Inter',system-ui,sans-serif" font-size="40" font-weight="600"
+        fill="#f2f2f5">Air Jordan 1 Low</text>
+  <text x="62" y="306" font-family="'Inter',system-ui,sans-serif" font-size="26" fill="#9a9aa8">Travis Scott</text>
+  <text x="62" y="752" font-family="'Inter',system-ui,sans-serif" font-size="21" fill="#5c5c68"
+        letter-spacing="3">DEMO · FOTO 3/5</text>
+</svg>
