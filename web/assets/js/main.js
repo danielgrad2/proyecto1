@@ -122,7 +122,12 @@ function writeStateToUrl() {
   if (state.sort !== 'default') params.set('orden', state.sort);
 
   const query = params.toString();
-  window.history.replaceState(null, '', query ? `?${query}` : window.location.pathname);
+  try {
+    window.history.replaceState(null, '', query ? `?${query}` : window.location.pathname);
+  } catch (error) {
+    // Contextos sin acceso al historial (file://, iframe aislado, vista previa
+    // incrustada): la sincronía con la URL es un extra, nunca un bloqueo.
+  }
 }
 
 function hasActiveFilters() {
